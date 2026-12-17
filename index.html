@@ -210,10 +210,12 @@ table.oc{border-collapse:collapse;width:100%;font-size:12.3px;background:var(--c
 .limpbig{font-size:16px;padding:12px 28px}.lote{margin-top:16px;padding:16px}.lote h3{margin:0}.lsub{margin:4px 0 10px;font-size:12.5px;color:var(--muted)}
 .lseg{margin:6px 0 4px}.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:700px){.lgrid{grid-template-columns:1fr}}
 #llis{font-family:var(--mono);resize:vertical;width:100%;box-sizing:border-box}
+.ltxt{margin-top:12px;padding:10px 12px;border:1px dashed #b9c7d6;border-radius:12px;background:#f8fafc}.ltxt .qk{margin:8px 0 2px}
 .lchk{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;text-transform:none;font-weight:500}
 .lcnt{margin-top:8px;font-size:13px;font-weight:600}.lcnt.e{color:#b42318}
 .lmini{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:12px}
 .lmini figure{margin:0;text-align:center;font-size:11px;color:var(--muted)}.lmini img{width:100%;background:#fff;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.lsug{font-size:12.5px;margin-top:6px;line-height:1.5}.lsug:empty{display:none}.lsug .w{background:#fff8e6;border:1px solid #f5d48a;border-radius:8px;padding:7px 10px;margin-top:4px}.lsug .i{background:#eef6fb;border:1px solid #cfe3f0;border-radius:8px;padding:7px 10px;margin-top:4px}.lsug .k{color:#067647;font-weight:600}.lsug button{font:inherit;font-size:12px;margin:2px 4px 2px 0;padding:3px 9px;border-radius:999px;border:1px solid var(--sea);background:#fff;color:var(--navy);cursor:pointer}.lsug button:hover{background:var(--sea);color:#fff}
 .lfal{margin-top:10px;font-size:12.5px;background:#fff8e6;border:1px solid #f5d48a;border-radius:8px;padding:8px 10px}
 .lbtn{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.lbtn span{font-size:11.5px;color:var(--muted);max-width:460px}
 .tagb{cursor:pointer;background:#fff;border-color:var(--lime);color:var(--fern)}.tagb:hover{background:var(--greenbg)}
@@ -277,14 +279,21 @@ html,body{max-width:100%;overflow-x:hidden}
   <div id="r3" hidden>
    <div class="card lote" style="margin:0 0 16px">
     <h3>🖨 Imprimir etiquetas</h3>
-    <p class="lsub">Escribe <b>Desde</b> y <b>Hasta</b> (o pega una lista) y presiona <b>🖨 IMPRIMIR</b>. Salen seguidas en la Brother, con el formato oficial (62 × 29 mm). Máximo 500.</p>
+    <p class="lsub">Escribe <b>Desde</b> y <b>Hasta</b> (o pega una lista) y presiona <b>🖨 IMPRIMIR</b>. Salen seguidas en la Brother, con el formato oficial (62 × 29 mm). Máximo 200.</p>
     <div class="seg lseg"><button id="lm1" class="on" onclick="loteModo(1)">Códigos seguidos (desde – hasta)</button><button id="lm2" onclick="loteModo(2)">Lista de códigos</button></div>
     <div id="lrango" class="lgrid">
      <div><label for="ldes">Desde</label><input class="in" id="ldes" placeholder="Ej. 746483900001" oninput="loteCuenta()"></div>
      <div><label for="lhas">Hasta</label><input class="in" id="lhas" placeholder="Ej. 746483900200" oninput="loteCuenta()" onkeydown="if(event.key==='Enter')loteImprimir()"></div>
+    </div><div class="lsug" id="lsugc"></div>
+    <div id="llista" hidden><label for="llis">Un código por línea (puedes pegar una columna de Excel)</label><textarea class="in" id="llis" rows="6" placeholder="746483900001&#10;746483900015&#10;SOB-2026-0003" oninput="loteCuenta()"></textarea><div class="lsug" id="lsugl"></div></div>
+    <div style="margin-top:10px"><label for="ldesc2">Descripción para los que aún no están en el SIGA <span style="text-transform:none;font-weight:400">(ej. SILLA FIJA DE METAL CON BRAZOS)</span></label><input class="in" id="ldesc2" placeholder="Escribe aquí el nombre del bien nuevo" oninput="loteCuenta()"></div><div class="lsug" id="lsug2"></div>
+    <div class="ltxt">
+     <label for="ltxt">Texto especial <span style="text-transform:none;font-weight:400">(opcional, ej. BIEN PARA BAJA)</span></label>
+     <input class="in" id="ltxt" placeholder="Escribe el texto o elige uno abajo" oninput="loteCuenta()"><div class="lsug" id="lsugt"></div>
+     <div class="qk"><button class="chip" onclick="loteTxt('BIEN PARA BAJA')">Bien para baja</button><button class="chip" onclick="loteTxt('PROPUESTO PARA BAJA')">Propuesto para baja</button><button class="chip" onclick="loteTxt('BIEN SOBRANTE')">Bien sobrante</button><button class="chip" onclick="loteTxt('')">Quitar texto</button></div>
+     <div class="seg lseg" id="ltm"><button id="ltm1" class="on" onclick="loteTxtModo(1)">Agregar el texto a la etiqueta</button><button id="ltm2" onclick="loteTxtModo(2)">Quitar todo y poner solo el texto</button></div>
+     <div id="lcantw" hidden><label for="lcant">Cantidad <span style="text-transform:none;font-weight:400">(si no pones códigos; máximo 200)</span></label><input class="in" id="lcant" type="number" min="1" max="200" value="1" oninput="loteCuenta()" style="max-width:140px"></div>
     </div>
-    <div id="llista" hidden><label for="llis">Un código por línea (puedes pegar una columna de Excel)</label><textarea class="in" id="llis" rows="6" placeholder="746483900001&#10;746483900015&#10;SOB-2026-0003" oninput="loteCuenta()"></textarea></div>
-    <div style="margin-top:10px"><label for="ldesc2">Descripción para los que aún no están en el SIGA <span style="text-transform:none;font-weight:400">(ej. SILLA FIJA DE METAL CON BRAZOS)</span></label><input class="in" id="ldesc2" placeholder="Escribe aquí el nombre del bien nuevo" oninput="loteCuenta()" style="text-transform:uppercase"></div>
     <div class="lcnt" id="lcnt"></div>
     <div class="sact"><button class="btn limpbig" id="limp" onclick="loteImprimir()" disabled>🖨 IMPRIMIR</button><button class="btn g" onclick="loteVer()">Ver antes</button><button class="btn g" id="lpdf" onclick="lotePdf()" disabled>⬇ PDF</button><button class="hbtn2" id="lcsv" onclick="loteCsv()" disabled>Lista para P-touch</button><span class="lmsg" id="lmsg2"></span></div>
     <div id="lres"></div>
@@ -302,10 +311,10 @@ html,body{max-width:100%;overflow-x:hidden}
      <div class="lmsg" id="lmsg"></div>
      <div class="lsep">Todo lo de abajo se puede editar</div>
      <label for="lbig">Texto grande</label><input class="in" type="text" id="lbig" placeholder="Ej. 746483901028 o SOBRANTE" oninput="redib()">
-     <label for="lbar">Código de barras <span style="text-transform:none;font-weight:400">(vacío = sin código de barras)</span></label><input class="in" type="text" id="lbar" placeholder="Ej. código patrimonial o serie" oninput="redib()">
-     <label for="ldesc">Descripción</label><input class="in" type="text" id="ldesc" placeholder="Ej. SILLA FIJA DE METAL" oninput="redib()">
-     <label for="ltag">Recuadro inferior <span style="text-transform:none;font-weight:400">(opcional)</span></label><input class="in" type="text" id="ltag" placeholder="Ej. BIEN SOBRANTE" oninput="redib()">
-     <div class="qk"><button class="chip" onclick="rapido('sob')">Sobrante</button><button class="chip" onclick="rapido('limpiar')">Limpiar</button></div>
+     <label for="lbar">Código de barras <span style="text-transform:none;font-weight:400">(vacío = sin código de barras)</span></label><input class="in" type="text" id="lbar" placeholder="Ej. código patrimonial o serie" oninput="redib()"><div class="lsug" id="lsugb"></div>
+     <label for="ldesc">Descripción</label><input class="in" type="text" id="ldesc" placeholder="Ej. SILLA FIJA DE METAL" oninput="redib()"><div class="lsug" id="lsugd"></div>
+     <label for="ltag">Recuadro inferior <span style="text-transform:none;font-weight:400">(opcional)</span></label><input class="in" type="text" id="ltag" placeholder="Ej. BIEN SOBRANTE" oninput="redib()"><div class="lsug" id="lsugg"></div>
+     <div class="qk"><button class="chip" onclick="rapido('sob')">Sobrante</button><button class="chip" onclick="rapido('baja')">Bien para baja</button><button class="chip" onclick="rapido('limpiar')">Limpiar</button></div>
     </div>
     <div class="lprev"><img id="limg" class="allowctx" alt="Vista previa de la etiqueta" hidden><div class="nada" id="lvac">Trae un bien o escribe el texto de la etiqueta.</div>
      <div class="lbtn" id="lbtn" hidden><button class="btn" onclick="imprimirEtq([recortar(lienzo($('lbig').value.trim(),c39txt($('lbar').value.trim()),$('ldesc').value.trim(),$('ltag').value.trim()))])">🖨 Imprimir</button><button class="btn g" onclick="descargar()">Descargar etiqueta (PNG)</button><span>Tamaño 62 × 29 mm (Brother QL, cinta DK-11209). También puedes hacer clic derecho sobre la etiqueta → Guardar imagen.</span></div>
@@ -414,6 +423,7 @@ function ficha(b){
   h+='<div class="card sec car"><h3><i></i>Características del bien</h3>'+dl2([['Marca',b[10]],['Modelo',b[11]],['Serie',b[12],'mono cp'],['Color',b[36]],['Medidas',b[37]],['Características',b[13]],['Cód. barras SIGA',b[9],'mono cp'],['Observaciones SIGA',b[14]],['Ítem del catálogo',b[30]]])+'</div><!--INV-->';
   var INV='';
   h+='</div><div class="col">';
+  h+='<div class="card sec quien"><h3><i></i>Última asignación · SIGA al 15/12/2026</h3>'+((v(b[49])||v(b[51]))?dl2([['Fecha de asignación',v(b[50])||'Sin fecha en el SIGA','hi'],['N° de asignación',v(b[49])?b[49]+'ª asignación del bien':''],['Responsable',b[51],'cp'],['Usuario final',b[52],'cp'],['Ubicación física',b[54]],['Autorizado por',b[53]]]):'<div class="nada">Sin asignación registrada en el SIGA.</div>')+'</div>';
   h+='<div class="card sec oc"><h3><i></i>Ingreso y alta</h3>'+dl2([['Ingreso (O/C o NEA)',b[24],'hi'],['N° O/C',b[19]],['Fecha de compra',b[21]],['Proveedor',b[22]],['Valor de compra',n(b[23])?'S/ '+b[23]:''],['Fecha de alta',b[25]],['Valor inicial',n(b[26])?'S/ '+b[26]:'']])+'</div>';
   h+='<div class="card sec quien"><h3><i></i>Responsable y área</h3>'+dl2([['Responsable',b[28],'cp'],['Dependencia',b[16]],['Centro de costo',b[29],'mono']])+'</div>';
   h+='<div class="card sec fot"><h3><i></i>Fotos del bien</h3><div class="fotos" id="fotos"><div class="nada" style="grid-column:1/-1">Cargando fotos…</div></div><div class="fmsg" id="fmsg"></div><input type="file" id="ffile" accept="image/*" multiple hidden onchange="subir(this.files)"></div>';
@@ -588,6 +598,7 @@ var LNAME='etiqueta';
 function c39txt(s){return String(s||'').toUpperCase().split('').filter(function(c){return C39[c]&&c!=='*'}).join('')}
 function wrapTxt(x,t,maxW){var w=t.split(/\s+/),l=[],c='';w.forEach(function(p){var s=c?c+' '+p:p;if(x.measureText(s).width>maxW&&c){l.push(c);c=p}else c=s});if(c)l.push(c);return l}
 function dibujar(){
+  try{revUno()}catch(e){}
   var big=$('lbig').value.trim(),bar=c39txt($('lbar').value.trim()),desc=$('ldesc').value.trim(),tag=$('ltag').value.trim();
   if(!big&&!bar&&!desc&&!tag){$('limg').hidden=true;$('lvac').hidden=false;$('lbtn').hidden=true;return}
   var cv=lienzo(big,bar,desc,tag);
@@ -606,12 +617,21 @@ function lienzo(big,bar,desc,tag){
   var nd=desc?(tag?1:2):0;
   if(big){var fs=bar?60:(nd||tag?96:120);x.font='bold '+fs+'px Arial, Helvetica, sans-serif';while(x.measureText(big).width>W-24&&fs>26){fs-=2;x.font='bold '+fs+'px Arial, Helvetica, sans-serif'}
     y+=fs*0.86;x.fillText(big,W/2,y)}
-  if(desc){x.font='bold 24px Arial, Helvetica, sans-serif';var ls=wrapTxt(x,desc.toUpperCase(),W-24).slice(0,nd);ls.forEach(function(l){y+=28;x.fillText(l,W/2,y)})}
-  if(tag){x.font='bold 22px Arial, Helvetica, sans-serif';var tw=Math.min(W-40,x.measureText(tag.toUpperCase()).width+60),ty=Math.min(H-38,y+8);x.fillRect((W-tw)/2,ty,tw,32);x.fillStyle='#fff';x.fillText(tag.toUpperCase(),W/2,ty+24);x.fillStyle='#000'}
+  if(desc){x.font='bold 24px Arial, Helvetica, sans-serif';var ls=wrapTxt(x,desc,W-24).slice(0,nd);ls.forEach(function(l){y+=28;x.fillText(l,W/2,y)})}
+  if(tag){x.font='bold 22px Arial, Helvetica, sans-serif';var tw=Math.min(W-40,x.measureText(tag).width+60),ty=Math.min(H-38,y+8);x.fillRect((W-tw)/2,ty,tw,32);x.fillStyle='#fff';x.fillText(tag,W/2,ty+24);x.fillStyle='#000'}
+  return cv;
+}
+function lz(e){return e.solo?lienzoTxt(e.solo):lienzo(e.big,e.bar,e.desc,e.tag)}
+function lienzoTxt(t){
+  var W=732,H=343,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#000';x.textAlign='center';x.textBaseline='middle';
+  var fs=150,ls;for(;fs>=34;fs-=4){x.font='bold '+fs+'px Arial, Helvetica, sans-serif';ls=wrapTxt(x,t,W-30);if(ls.length<=3&&ls.length*fs*1.08<=H-24&&ls.every(function(l){return x.measureText(l).width<=W-30}))break}
+  var lh=fs*1.08,y0=H/2-(ls.length-1)*lh/2;ls.forEach(function(l,i){x.fillText(l,W/2,y0+i*lh)});
+  x.lineWidth=6;x.strokeRect(6,6,W-12,H-12);
   return cv;
 }
 function redib(){clearTimeout(redib.t);redib.t=setTimeout(dibujar,120)}
-function rapido(k){if(k=='sob'){$('lbig').value='SOBRANTE';$('ltag').value='BIEN SOBRANTE'}else{['lbig','lbar','ldesc','ltag','lq'].forEach(function(i){$(i).value=''});$('lmsg').textContent=''}dibujar()}
+function rapido(k){if(k=='baja'){$('ltag').value='BIEN PARA BAJA'}else if(k=='sob'){$('lbig').value='SOBRANTE';$('ltag').value='BIEN SOBRANTE'}else{['lbig','lbar','ldesc','ltag','lq'].forEach(function(i){$(i).value=''});$('lmsg').textContent=''}dibujar()}
 function etiqueta(){
   var q=$('lq').value.trim();if(!q)return;$('lmsg').textContent='Buscando…';
   google.script.run.withSuccessHandler(function(r){
@@ -624,7 +644,10 @@ function irEtiqueta(c){tab(3);$('lq').value=c;etiqueta()}
 function descargar(){var a=document.createElement('a');a.href=$('limg').src;a.download=LNAME+'.png';document.body.appendChild(a);a.click();a.remove()}
 
 /* ---------- Varias etiquetas a la vez (v12) ---------- */
-var LMODO=1,LOTE=[],LMAX=500;
+var LMODO=1,LOTE=[],LMAX=200,LTM=1;
+function loteTxt(t){$('ltxt').value=t;loteCuenta()}
+function loteTxtModo(k){LTM=k;$('ltm1').className=k==1?'on':'';$('ltm2').className=k==2?'on':'';$('lcantw').hidden=k!=2;loteCuenta()}
+function soloTxt(){return LTM==2&&$('ltxt').value.trim()}
 function loteModo(k){LMODO=k;$('lm1').className=k==1?'on':'';$('lm2').className=k==2?'on':'';$('lrango').hidden=k!=1;$('llista').hidden=k!=2;loteCuenta()}
 function loteSec(a,b){
   a=a.trim().toUpperCase();b=b.trim().toUpperCase();
@@ -638,34 +661,133 @@ function loteSec(a,b){
   return{l:l};
 }
 function loteCodigos(){
+  if(soloTxt()&&!(LMODO==1?$('ldes').value.trim():$('llis').value.trim())){var n=parseInt($('lcant').value,10)||0;if(n<1)return{e:'Escribe la cantidad.'};if(n>LMAX)return{e:'El máximo por vez es '+LMAX+'.'};var l=[];for(var i=1;i<=n;i++)l.push('#'+i);return{l:l,cant:1}}
   if(LMODO==1)return loteSec($('ldes').value,$('lhas').value);
   var l=[],v={};$('llis').value.split(/[\r\n\t,;]+/).forEach(function(c){c=c.trim().toUpperCase();if(c&&!v[c]){v[c]=1;l.push(c)}});
   if(!l.length)return{e:'Pega al menos un código.'};if(l.length>LMAX)return{e:'Son '+l.length+' códigos; el máximo por vez es '+LMAX+'.'};return{l:l};
 }
 function loteCuenta(){
+  clearTimeout(loteCuenta.t);loteCuenta.t=setTimeout(revLote,250);
   LOTE=[];$('lpdf').disabled=true;$('lcsv').disabled=true;$('limp').disabled=true;$('lres').innerHTML='';$('lmsg2').textContent='';
   var r=loteCodigos(),c=$('lcnt');
-  if(r.e){c.className='lcnt'+(($('ldes').value||$('llis').value)?' e':'');c.textContent=($('ldes').value||$('llis').value)?r.e:'';return}
-  $('limp').disabled=false;c.className='lcnt';c.textContent=r.l.length+' etiqueta'+(r.l.length>1?'s':'')+(r.l.length>1?' (de '+r.l[0]+' a '+r.l[r.l.length-1]+')':'');
+  if(r.e){var hay=$('ldes').value||$('llis').value||soloTxt();c.className='lcnt'+(hay?' e':'');c.textContent=hay?r.e:'';return}
+  $('limp').disabled=false;c.className='lcnt';c.textContent=r.l.length+' etiqueta'+(r.l.length>1?'s':'')+(r.cant?' solo con el texto "'+$('ltxt').value.trim()+'"':(r.l.length>1?' (de '+r.l[0]+' a '+r.l[r.l.length-1]+')':''))+(soloTxt()&&!r.cant?' · solo texto':'');
 }
 function loteVer(cb){
   var r=loteCodigos();if(r.e){$('lcnt').className='lcnt e';$('lcnt').textContent=r.e;return}
-  var tag=$('ltag2').value.trim(),dd=$('ldesc2').value.trim().toUpperCase();
+  var tag=$('ltag2').value.trim(),dd=$('ldesc2').value.trim(),tx=$('ltxt').value.trim(),solo=!!soloTxt();
   function armar(datos){
-    LOTE=datos.map(function(d){var sob=d[1]==='S';return{c:d[0],k:d[1],big:sob?'SOBRANTE':d[0],bar:c39txt(d[0]),desc:d[2]||dd,tag:tag||(sob?'BIEN SOBRANTE':'')}});
-    var falt=LOTE.filter(function(e){return!e.k}).map(function(e){return e.c}),malos=LOTE.filter(function(e){return e.bar!==e.c}).map(function(e){return e.c});
-    var h='<div class="lmini">'+LOTE.slice(0,12).map(function(e){return'<figure><img src="'+lienzo(e.big,e.bar,e.desc,e.tag).toDataURL('image/png')+'" alt="Etiqueta '+esc(e.c)+'"><figcaption>'+esc(e.c)+'</figcaption></figure>'}).join('')+'</div>';
+    LOTE=datos.map(function(d){if(solo)return{c:d[0],k:'X',solo:tx,big:'',bar:'',desc:'',tag:''};var sob=d[1]==='S';return{c:d[0],k:d[1],big:sob?'SOBRANTE':d[0],bar:c39txt(d[0]),desc:d[2]||dd,tag:tx||tag||(sob?'BIEN SOBRANTE':'')}});
+    var falt=LOTE.filter(function(e){return!e.k&&!e.solo}).map(function(e){return e.c}),malos=LOTE.filter(function(e){return !e.solo&&e.bar!==e.c}).map(function(e){return e.c});
+    var h='<div class="lmini">'+LOTE.slice(0,12).map(function(e){return'<figure><img src="'+lz(e).toDataURL('image/png')+'" alt="Etiqueta '+esc(e.c)+'"><figcaption>'+esc(e.c)+'</figcaption></figure>'}).join('')+'</div>';
     if(LOTE.length>12)h+='<p class="lsub" style="margin-top:8px">Se muestran las 12 primeras de '+LOTE.length+'. El PDF trae todas.</p>';
     if($('ltrae').checked&&falt.length)h+='<div class="lfal"><b>'+falt.length+' código'+(falt.length>1?'s no están':' no está')+' en la base</b> (salen sin descripción'+(dd?', o con la que escribiste':'')+'): <span class="cp">'+esc(falt.slice(0,40).join(', '))+(falt.length>40?' …':'')+'</span>. Verificar en SIGA.</div>';
     if(malos.length)h+='<div class="lfal">El código de barras solo usa letras, números y - . / + %; en '+malos.length+' código(s) se omitieron otros signos.</div>';
     $('lres').innerHTML=h;$('lpdf').disabled=false;$('lcsv').disabled=false;$('limp').disabled=false;$('lmsg2').textContent='Listo: '+LOTE.length+' etiquetas.';if(typeof cb==='function')cb();
   }
   $('lpdf').disabled=true;
-  if(!$('ltrae').checked){armar(r.l.map(function(c){return[c,'','']}));return}
+  if(solo||!$('ltrae').checked){armar(r.l.map(function(c){return[c,'','']}));return}
   $('lmsg2').textContent='Buscando '+r.l.length+' códigos en la base…';
   google.script.run.withSuccessHandler(armar).withFailureHandler(function(e){$('lmsg2').textContent=e.message}).datosLote(TK,r.l);
 }
 
+
+/* ---------- v26: revisión de códigos y sugerencias de palabras (según la raíz del código) ---------- */
+var CAT=null,CATN=-1;
+function sTil(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()}
+function pals(s){return (String(s||'').match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g)||[])}
+var PBASE='BIEN BIENES PARA BAJA BAJAS PROPUESTO PROPUESTA SOBRANTE SOBRANTES FONDEPES INVENTARIO PATRIMONIO PATRIMONIAL DEL LAS LOS CON SIN POR UNA UNO VERIFICADO VERIFICACION PENDIENTE ETIQUETA CODIGO SEDE CENTRAL USO MAL ESTADO BUENO REGULAR MALO NUEVO RAEE CHATARRA AFECTACION OFICINA AREA RESPONSABLE ASIGNADO TRANSFERENCIA DONACION REPARACION MANTENIMIENTO OPERATIVO INOPERATIVO ACTIVO FIJO CUENTA ORDEN COMPRA PECOSA FALTANTE ALMACEN DEPOSITO MUEBLE MUEBLES ENSERES EQUIPO EQUIPOS VEHICULO ZONAL CENTRO ACUICOLA DESEMBARCADERO PESQUERO ARTESANAL'.split(' ');
+function catArmar(){
+  var rows=FX||OCB;if(!rows||!rows.length)return null;if(CAT&&CATN===rows.length)return CAT;
+  var cods=new Set(),raiz=new Map(),rc=new Map(),voc=new Map();
+  rows.forEach(function(r){var c=String(r[0]||'').trim().toUpperCase(),d=String(r[1]||'').trim();if(!c)return;cods.add(c);
+    if(/^\d{12}$/.test(c)){var k=c.slice(0,8),a=rc.get(k);if(!a){a=[];rc.set(k,a)}a.push(c);
+      if(d){var m=raiz.get(k);if(!m){m=new Map();raiz.set(k,m)}var du=d.toUpperCase();m.set(du,(m.get(du)||0)+1)}}
+    pals(d).forEach(function(w){if(w.length<3)return;var n=sTil(w),o=voc.get(n);if(o)o.n++;else voc.set(n,{w:w.toUpperCase(),n:1})})});
+  rc.forEach(function(a){a.sort()});
+  PBASE.forEach(function(w){var n=sTil(w);if(!voc.has(n))voc.set(n,{w:w,n:1})});CAT={cods:cods,raiz:raiz,rc:rc,voc:voc};CATN=rows.length;return CAT;
+}
+function lev(a,b,mx){if(Math.abs(a.length-b.length)>mx)return mx+1;var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;
+  for(i=1;i<=a.length;i++){var c=[i],mn=i;for(j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],(p2?p2[j-2]:0)+1);if(c[j]<mn)mn=c[j]}if(mn>mx)return mx+1;var p2=p;p=c}
+  return p[b.length]}
+function descRaiz(k){var C=catArmar();if(!C||!k)return[];var m=C.raiz.get(k);if(!m)return[];return Array.from(m.entries()).sort(function(a,b){return b[1]-a[1]}).map(function(e){return e[0]})}
+/* Palabra parecida: primero entre las palabras de la misma raíz, luego en toda la data */
+function palSug(n,lista){var C=CAT,mx=n.length<=4?1:2,best=null,bd=mx+1,bn=-1;
+  function prueba(k,w,f){var d=lev(n,k,mx);if(d<bd||(d===bd&&f>bn)){bd=d;best=w;bn=f}}
+  if(lista&&lista.length){lista.forEach(function(x){prueba(sTil(x),x.toUpperCase(),1e9)});if(best&&bd<=mx)return best}
+  C.voc.forEach(function(o,k){if(Math.abs(k.length-n.length)<=mx)prueba(k,o.w,o.n)});return bd<=mx?best:null}
+function comoEsc(orig,sug){if(orig===orig.toLowerCase())return sug.toLowerCase();if(orig[0]===orig[0].toUpperCase()&&orig.slice(1)===orig.slice(1).toLowerCase())return sug[0]+sug.slice(1).toLowerCase();return sug.toUpperCase()}
+/* Revisa la ortografía de un campo de texto. raiz = primeros 8 dígitos del código (opcional). */
+function revTexto(id,out,raiz,conRaiz){
+  var o=$(out);if(!o)return;var C=catArmar(),v=$(id).value,h='';
+  if(!C){o.innerHTML='';return}
+  var rd=raiz?descRaiz(raiz):[],rw=[];rd.forEach(function(d){pals(d).forEach(function(w){if(w.length>=3&&rw.indexOf(w)<0)rw.push(w)})});
+  var malas=[],nuevo=v;
+  if(v.trim()){pals(v).forEach(function(w){if(w.length<3)return;var n=sTil(w);if(C.voc.has(n)||rw.some(function(x){return sTil(x)===n}))return;
+      var s=palSug(n,rw);if(s&&sTil(s)!==n&&!malas.some(function(m){return m[0]===w})){malas.push([w,comoEsc(w,s)])}});
+    malas.forEach(function(m){nuevo=nuevo.replace(new RegExp('(^|[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ])'+m[0]+'(?=$|[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ])','g'),'$1'+m[1])})}
+  if(malas.length)h+='<div class="w">⚠ ¿Palabra mal escrita? '+malas.map(function(m){return '<b>'+esc(m[0])+'</b> → <span class="k">'+esc(m[1])+'</span>'}).join(' · ')+' <button data-v="'+esc(nuevo)+'" onclick="ponTxt(\''+id+'\',this.dataset.v)">Corregir</button></div>';
+  if(conRaiz&&raiz&&rd.length){var vv=sTil(v).trim(),igual=rd.some(function(d){return sTil(d)===vv});
+    if(!igual)h+='<div class="i">Según la raíz <b>'+esc(raiz)+'</b>, en el SIGA se llama: '+rd.slice(0,4).map(function(d){return '<button data-v="'+esc(d)+'" onclick="ponTxt(\''+id+'\',this.dataset.v)">'+esc(d)+'</button>'}).join('')+'</div>'}
+  o.innerHTML=h;
+}
+function ponTxt(id,v){var e=$(id);if(e.value&&e.value===e.value.toLowerCase()&&/[a-z]/.test(e.value))v=v.toLowerCase();e.value=v;e.dispatchEvent(new Event('input'))}
+/* Revisa si un código existe en la data y busca parecidos */
+function revCod(c){
+  var C=catArmar();c=String(c||'').trim().toUpperCase();if(!C||!/^\d{12,13}$/.test(c))return null;if(C.cods.has(c))return{ok:1};
+  var s=[],D='0123456789',i,j,x;function add(z){if(z!==c&&C.cods.has(z)&&s.indexOf(z)<0)s.push(z)}
+  if(c.length===12){for(i=0;i<12;i++)for(j=0;j<10;j++)add(c.slice(0,i)+D[j]+c.slice(i+1));for(i=0;i<11;i++)add(c.slice(0,i)+c[i+1]+c[i]+c.slice(i+2))}
+  if(c.length===13)for(i=0;i<13;i++)add(c.slice(0,i)+c.slice(i+1));
+  var r=c.slice(0,8),arr=C.rc.get(r),sinR=!arr;
+  if(arr&&s.length<3){var n=Number(c.slice(8)),near=arr.slice().sort(function(a,b){return Math.abs(Number(a.slice(8))-n)-Math.abs(Number(b.slice(8))-n)});near.slice(0,3).forEach(function(z){if(s.length<4&&s.indexOf(z)<0)s.push(z)})}
+  var rs=[];if(sinR&&c.length===12){for(i=0;i<8;i++)for(j=0;j<10;j++){x=c.slice(0,i)+D[j]+c.slice(i+1,8);if(x!==r&&C.rc.has(x)&&rs.indexOf(x)<0)rs.push(x)}}
+  return{ok:0,c:c,sug:s.slice(0,4),sinR:sinR,raices:rs.slice(0,3)};
+}
+function htmlCod(r,campo,linea){
+  var dn=function(z){var a=descRaiz(z.slice(0,8));return a.length?' <span style="color:var(--muted)">('+esc(a[0])+')</span>':''};
+  var h='<div class="w">⚠ El código <b>'+esc(r.c)+'</b> no está en la data del SIGA.';
+  if(r.sinR)h+=' La raíz <b>'+esc(r.c.slice(0,8))+'</b> tampoco existe.';
+  if(r.sug.length)h+='<br>¿Quisiste decir? '+r.sug.map(function(z){return '<button onclick="ponCod(\''+campo+'\','+(linea==null?'null':'\''+esc(r.c)+'\'')+',\''+z+'\')">'+z+'</button>'+dn(z)}).join(' ');
+  if(r.raices.length)h+='<br>Raíces parecidas: '+r.raices.map(function(z){return '<b>'+z+'</b>'+dn(z+'0000')}).join(' · ');
+  return h+'<br><span style="color:var(--muted)">Si es un bien nuevo que aún no está en el SIGA, puedes seguir.</span></div>';
+}
+function ponCod(campo,viejo,nuevo){var e=$(campo);
+  if(viejo)e.value=e.value.split(/\r?\n/).map(function(l){return l.trim().toUpperCase()===viejo?nuevo:l}).join('\n');else e.value=nuevo;
+  e.dispatchEvent(new Event('input'))}
+function raizDe(v){var d=String(v||'').replace(/\s+/g,'');return /^\d{8}/.test(d)?d.slice(0,8):''}
+/* v27: con los 8 primeros dígitos ya se sabe qué bien es */
+function infoRaiz(v){var C=catArmar(),k=raizDe(v);if(!C||!k)return'';
+  var rd=descRaiz(k),arr=C.rc.get(k);
+  if(!arr){var rs=[],D='0123456789',i,j,x;for(i=0;i<8;i++)for(j=0;j<10;j++){x=k.slice(0,i)+D[j]+k.slice(i+1);if(x!==k&&C.rc.has(x)&&rs.indexOf(x)<0)rs.push(x)}
+    return '<div class="w">⚠ La raíz <b>'+esc(k)+'</b> no existe en la data del SIGA.'+(rs.length?'<br>¿Quisiste decir? '+rs.slice(0,4).map(function(z){var a=descRaiz(z);return '<b>'+z+'</b> <span style="color:var(--muted)">('+esc(a[0]||'')+')</span>'}).join(' · '):'')+'</div>'}
+  var ult=arr[arr.length-1],sig=String(Number(ult.slice(8))+1).padStart(4,'0');
+  return '<div class="i">Raíz <b>'+esc(k)+'</b> = <span class="k">'+esc(rd[0]||'(sin descripción)')+'</span> · '+arr.length+' bien'+(arr.length>1?'es':'')+' en la data'+
+    (rd.length>1?'<br>Otros nombres con esa raíz: '+rd.slice(1,4).map(function(d){return esc(d)}).join(' · '):'')+
+    '<br>Último código: <b>'+ult+'</b> · Siguiente: <b>'+k+sig+'</b></div>';
+}
+function autoDesc(id,k){var e=$(id);if(!e||!k)return false;var rd=descRaiz(k);if(!rd.length)return false;
+  if(e.dataset.auto!=='0'&&(!e.value.trim()||e.dataset.auto==='1')&&e.value!==rd[0]){e.value=rd[0];e.dataset.auto='1';return true}return false}
+['ldesc2','ldesc'].forEach(function(i){var e=document.getElementById(i);if(e)e.addEventListener('input',function(ev){if(ev.isTrusted)e.dataset.auto=e.value.trim()?'0':''})});
+function revLote(){
+  if(!catArmar()){['lsugc','lsugl','lsug2','lsugt'].forEach(function(i){$(i).innerHTML=''});return}
+  var h='',raiz='';
+  if(LMODO==1){raiz=raizDe($('ldes').value);h+=infoRaiz($('ldes').value);
+    ['ldes','lhas'].forEach(function(f){var r=revCod($(f).value);if(r&&!r.ok)h+=htmlCod(r,f)});
+    var q=loteCodigos();if(h.indexOf('class="w"')<0&&q.l&&q.l.length>1&&!q.cant){var no=q.l.filter(function(c){return /^\d{12}$/.test(c)&&!CAT.cods.has(c)});
+      if(no.length)h+='<div class="w">De '+q.l.length+' códigos, <b>'+no.length+'</b> no están en la data: <span class="cp">'+esc(no.slice(0,15).join(', '))+(no.length>15?' …':'')+'</span>. Verificar en SIGA.</div>'}
+    $('lsugc').innerHTML=h;$('lsugl').innerHTML='';
+  }else{var vis={},k=0;$('llis').value.split(/[\r\n\t,;]+/).forEach(function(c){c=c.trim().toUpperCase();if(!c||vis[c])return;vis[c]=1;if(!raiz){raiz=raizDe(c);if(raiz)h+=infoRaiz(c)}var r=revCod(c);if(r&&!r.ok){k++;if(k<=8)h+=htmlCod(r,'llis',c)}});
+    if(k>8)h+='<div class="w">… y '+(k-8)+' código(s) más que no están en la data.</div>';
+    $('lsugl').innerHTML=h;$('lsugc').innerHTML='';}
+  if(autoDesc('ldesc2',raiz))$('lsug2').innerHTML='';revTexto('ldesc2','lsug2',raiz,true);revTexto('ltxt','lsugt','',false);
+}
+function revUno(){
+  if(!catArmar())return;var c=$('lbar').value.trim()||$('lbig').value.trim(),r=revCod(c),f=$('lbar').value.trim()?'lbar':'lbig';
+  $('lsugb').innerHTML=infoRaiz(c)+(r&&!r.ok?htmlCod(r,f):'');
+  if(autoDesc('ldesc',raizDe(c)))setTimeout(dibujar,0);
+  revTexto('ldesc','lsugd',raizDe(c),true);revTexto('ltag','lsugg','',false);
+}
 
 
 /* Recorta el blanco sobrante alrededor de la etiqueta (para imprimir más grande y centrado) */
@@ -692,14 +814,14 @@ function imprimirEtq(urls){
 async function loteImprimir(){
   if(!LOTE.length){$('limp').disabled=true;loteVer(function(){loteImprimir()});return}var b=$('limp');b.disabled=true;var u=[];
   for(var i=0;i<LOTE.length;i++){if(i%20==0){$('lmsg2').textContent='Preparando '+i+' de '+LOTE.length+'…';await new Promise(function(r){setTimeout(r,0)})}
-    var e=LOTE[i];u.push(recortar(lienzo(e.big,e.bar,e.desc,e.tag)))}
+    var e=LOTE[i];u.push(recortar(lz(e)))}
   $('lmsg2').textContent='Se abrió la impresión de '+LOTE.length+' etiquetas.';b.disabled=false;imprimirEtq(u);
 }
 /* Lista CSV para la plantilla oficial de P-touch (ANSI, columnas CODIGO,DESCRIPCION) */
 function loteCsv(){
   if(!LOTE.length)return;
   function q(x){x=String(x||'').replace(/[\r\n]+/g,' ').trim();return /[",;]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}
-  var txt='CODIGO,DESCRIPCION\r\n'+LOTE.map(function(e){return q(e.c)+','+q(e.desc)}).join('\r\n')+'\r\n';
+  var txt='CODIGO,DESCRIPCION\r\n'+LOTE.map(function(e){return q(e.solo?'':e.c)+','+q(e.solo||e.desc)}).join('\r\n')+'\r\n';
   var b=new Uint8Array(txt.length);for(var i=0;i<txt.length;i++){var k=txt.charCodeAt(i);b[i]=k<256?k:63}
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'text/csv'}));
   var N=LOTE.length;a.download='ETIQUETAS_FPEG_'+LOTE[0].c.replace(/[^0-9A-Za-z-]/g,'_')+(N>1?'_a_'+LOTE[N-1].c.replace(/[^0-9A-Za-z-]/g,'_'):'')+'_'+N+'.csv';
@@ -722,7 +844,7 @@ async function lotePdf(){
   obj(2,['<< /Type /Pages /Count '+N+' /Kids ['+kids.join(' ')+'] >>']);
   for(var i=0;i<N;i++){
     if(i%10==0){$('lmsg2').textContent='Armando PDF… '+i+' de '+N;await new Promise(function(r){setTimeout(r,0)})}
-    var e=LOTE[i],cv=lienzo(e.big,e.bar,e.desc,e.tag),raw=bits_(cv),z=await deflate_(raw),data=z||raw,pg=3+i*3;
+    var e=LOTE[i],cv=lz(e),raw=bits_(cv),z=await deflate_(raw),data=z||raw,pg=3+i*3;
     var cont='q '+PW+' 0 0 '+PH+' 0 0 cm /Im0 Do Q';
     obj(pg,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /XObject << /Im0 '+(pg+2)+' 0 R >> >> /Contents '+(pg+1)+' 0 R >>']);
     obj(pg+1,['<< /Length '+cont.length+' >>\nstream\n',cont,'\nendstream']);
