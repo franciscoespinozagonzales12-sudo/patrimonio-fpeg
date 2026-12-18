@@ -215,6 +215,9 @@ table.oc{border-collapse:collapse;width:100%;font-size:12.3px;background:var(--c
 .lcnt{margin-top:8px;font-size:13px;font-weight:600}.lcnt.e{color:#b42318}
 .lmini{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:12px}
 .lmini figure{margin:0;text-align:center;font-size:11px;color:var(--muted)}.lmini img{width:100%;background:#fff;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.seg button.tcat{color:#9a3412}.seg button.tcat.on{background:#fff7ed;color:#9a3412;box-shadow:0 0 0 1px #fdba74,0 1px 4px rgba(0,0,0,.12)}
+.sbn{background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:7px 10px;margin-top:4px;color:#7c2d12}.sbn b.c{font-family:var(--mono);color:#c2410c}
+.csbn h3{color:#9a3412}.csbn{border-top:4px solid #f97316}table.sbnt th{background:#ffedd5;color:#7c2d12}table.sbnt td.c{font-family:var(--mono);color:#c2410c;font-weight:600;white-space:nowrap}table.sbnt tr.no td{color:#8a94a3}table.sbnt td.n{text-align:right;font-weight:600;color:#067647}
 .lsug{font-size:12.5px;margin-top:6px;line-height:1.5}.lsug:empty{display:none}.lsug .w{background:#fff8e6;border:1px solid #f5d48a;border-radius:8px;padding:7px 10px;margin-top:4px}.lsug .i{background:#eef6fb;border:1px solid #cfe3f0;border-radius:8px;padding:7px 10px;margin-top:4px}.lsug .k{color:#067647;font-weight:600}.lsug button{font:inherit;font-size:12px;margin:2px 4px 2px 0;padding:3px 9px;border-radius:999px;border:1px solid var(--sea);background:#fff;color:var(--navy);cursor:pointer}.lsug button:hover{background:var(--sea);color:#fff}
 .lfal{margin-top:10px;font-size:12.5px;background:#fff8e6;border:1px solid #f5d48a;border-radius:8px;padding:8px 10px}
 .lbtn{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.lbtn span{font-size:11.5px;color:var(--muted);max-width:460px}
@@ -269,7 +272,7 @@ html,body{max-width:100%;overflow-x:hidden}
 
  <section id="app" hidden>
   <div class="search">
-   <div class="seg"><button id="t1" class="on" onclick="tab(1)">Buscar bien</button><button id="t2" onclick="tab(2)">Buscar por O/C o NEA</button><button id="t3" onclick="tab(3)">Etiqueta</button><button id="t4" onclick="tab(4)">Sobrantes</button><button id="t5" onclick="tab(5)">Tasitas y naves</button><button id="t6" onclick="tab(6)">Por persona</button></div>
+   <div class="seg"><button id="t1" class="on" onclick="tab(1)">Buscar bien</button><button id="t2" onclick="tab(2)">Buscar por O/C o NEA</button><button id="t3" onclick="tab(3)">Etiqueta</button><button id="t4" onclick="tab(4)">Sobrantes</button><button id="t5" onclick="tab(5)">Tasitas y naves</button><button id="t6" onclick="tab(6)">Por persona</button><button id="t7" class="tcat" onclick="tab(7)">📘 Catálogo SBN</button></div>
    <div class="qbox" id="v1"><input class="in" type="text" id="q" placeholder="Código, inventario, serie, placa, matrícula o nombre de nave" onkeydown="if(event.key==='Enter')buscar()"><button class="btn" onclick="buscar()">Buscar</button></div>
    <div class="qbox" id="v2" hidden><input class="in" type="text" id="oc" placeholder="O/C 223-2024  ·  NEA 258  ·  NEA 258-2025" onkeydown="if(event.key==='Enter')buscarOC()"><button class="btn g" onclick="buscarOC()">Buscar</button></div><p class="lsub" id="ocayuda" hidden style="margin:6px 4px 0">Ejemplos: <b>169-2025</b> o <b>O/C 169-2025</b> (orden de compra N°-AÑO) · <b>NEA 258</b> · <b>NEA 258-2025</b> (NEA de ese año) · <b>NEA RS 00258</b> · <b>NEA N/C-43</b>. Si escribes solo N°-AÑO busca primero O/C y, si no hay, NEA.</p>
    <div class="hint" id="hint">Ejemplos: <span class="chip" onclick="ej('740898930003')">740898930003</span><span class="chip" onclick="ej('04120')">04120</span><span class="chip" onclick="ej('08498-21')">08498-21</span><span class="chip" onclick="ej('EAB-670')">EAB-670</span><span class="chip" onclick="ej('EGS-280')">EGS-280</span><span class="chip" onclick="ej('PT-6009-BM')">PT-6009-BM</span><span class="chip" onclick="ej('HUAMANGA')">HUAMANGA</span></div>
@@ -336,6 +339,15 @@ html,body{max-width:100%;overflow-x:hidden}
    </div>
    <div id="vs_res"></div>
   </div>
+  <div id="r7" hidden>
+   <div class="card csbn" style="padding:16px;margin-bottom:14px">
+    <div class="sobh"><div><h3>📘 Catálogo Nacional de Bienes Muebles del Estado (CNBME)</h3><p>Tal cual el catálogo de la SBN (actualizado al 14/10/2026). El código del catálogo son los <b>8 primeros dígitos</b> del código patrimonial. En verde: cuántos bienes tiene FONDEPES con esa raíz en el SIGA.</p></div></div>
+    <div class="qbox" style="margin-top:10px"><input class="in" id="sbn_q" placeholder="Código (ej. 74089500) o nombre (ej. ESTABILIZADOR)" oninput="sbnPintar()"><select class="in" id="sbn_g" onchange="sbnPintar()" style="max-width:260px"><option value="">Todos los grupos</option></select></div>
+    <label style="text-transform:none;font-weight:500;margin-top:8px"><input type="checkbox" id="sbn_s" onchange="sbnPintar()"> Solo los que tiene FONDEPES en el SIGA</label>
+    <p id="sbn_m" style="font-size:12px;color:var(--muted);margin:8px 2px 0"></p>
+   </div>
+   <div class="wrap" style="margin:0"><table class="oc sbnt" id="sbn_t"></table></div>
+  </div>
   <div id="r4" hidden>
    <div class="card sobf">
     <div class="sobh"><div><h3 id="s_tit">Registrar bien sobrante</h3><p>Bienes encontrados que no figuran en la lista o figuran de baja, pero siguen en uso.</p></div><span class="chip" id="s_idchip" hidden></span></div>
@@ -390,7 +402,7 @@ function entrar(){
 }
 function salir(){google.script.run.logout(TK);cerrar()}
 function cerrar(){borrarIndice();TK=null;USR=null;$('app').hidden=true;$('login').hidden=false;$('bsal').hidden=true;$('who').hidden=true;$('r1').innerHTML='';$('r2').innerHTML=''}
-function tab(k){[1,2,3,4,5,6].forEach(function(i){$('t'+i).className=k==i?'on':'';$('r'+i).hidden=k!=i});$('v1').hidden=k!=1;$('v2').hidden=k!=2;if($('ocayuda'))$('ocayuda').hidden=k!=2;$('hint').hidden=k!=1;if(k==4){listarSob();if(!SID){FP='s';pintarPend()}$('s_den').focus()}else if(k==5){if(!LT)lista('T')}else if(k==6){vsIni()}else(k==1?$('q'):k==2?$('oc'):$('lq')).focus()}
+function tab(k){[1,2,3,4,5,6,7].forEach(function(i){$('t'+i).className=(i==7?'tcat ':'')+(k==i?'on':'');$('r'+i).hidden=k!=i});$('v1').hidden=k!=1;$('v2').hidden=k!=2;if($('ocayuda'))$('ocayuda').hidden=k!=2;$('hint').hidden=k!=1;if(k==4){listarSob();if(!SID){FP='s';pintarPend()}$('s_den').focus()}else if(k==5){if(!LT)lista('T')}else if(k==6){vsIni()}else if(k==7){catSbnIni()}else(k==1?$('q'):k==2?$('oc'):$('lq')).focus()}
 function ej(x){$('q').value=x;buscar()}
 function vacio(){
   $('r1').innerHTML='<div class="empty">'+
@@ -692,6 +704,26 @@ function loteVer(cb){
 }
 
 
+/* ---------- v28: Catálogo Nacional de Bienes Muebles del Estado (SBN) ---------- */
+var SBN=null,SBNG={},SBNC={},SBNP=null,SBN_URL='https://franciscoespinozagonzales12-sudo.github.io/patrimonio-fpeg/catalogo.txt';
+function sbnArmar(t){var m=new Map();t.split('\n').forEach(function(l){if(l.slice(0,3)==='#G '){SBNG=JSON.parse(l.slice(3));return}if(l.slice(0,3)==='#C '){SBNC=JSON.parse(l.slice(3));return}if(/^\d{8}/.test(l))m.set(l.slice(0,8),l.slice(8))});SBN=m;return m}
+function sbnCargar(){if(SBN)return Promise.resolve(SBN);if(SBNP)return SBNP;
+  var t=null;try{t=localStorage.getItem('fpeg_sbn')}catch(e){}
+  if(t){sbnArmar(t);fetch(SBN_URL,{cache:'no-cache'}).then(function(r){return r.ok?r.text():null}).then(function(n){if(n&&n!==t){sbnArmar(n);try{localStorage.setItem('fpeg_sbn',n)}catch(e){}}}).catch(function(){});return Promise.resolve(SBN)}
+  SBNP=fetch(SBN_URL,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(n){try{localStorage.setItem('fpeg_sbn',n)}catch(e){}return sbnArmar(n)}).catch(function(e){SBNP=null;throw e});return SBNP}
+function sbnNom(k){return SBN&&k?SBN.get(k)||'':''}
+function sbnLinea(k){if(!k)return'';if(!SBN){sbnCargar().then(function(){try{if(typeof loteCuenta==='function')loteCuenta()}catch(e){}}).catch(function(){});return''}
+  var n=sbnNom(k);return n?'<div class="sbn">📘 Catálogo SBN: <b class="c">'+esc(k)+'</b> = <b>'+esc(n)+'</b> <span style="opacity:.75">('+esc(SBNG[k.slice(0,2)]||'')+' · '+esc(SBNC[k.slice(0,4)]||'')+')</span></div>':'<div class="sbn">📘 La raíz <b class="c">'+esc(k)+'</b> no está en el Catálogo SBN. Verificar en SIGA.</div>'}
+function catSbnIni(){$('sbn_q').focus();if(SBN){sbnPintar();return}$('sbn_m').textContent='Cargando catálogo…';
+  sbnCargar().then(function(){var s=$('sbn_g');if(s.options.length<2)Object.keys(SBNG).sort().forEach(function(g){var o=document.createElement('option');o.value=g;o.textContent=g+': '+SBNG[g];s.appendChild(o)});sbnPintar()})
+  .catch(function(){$('sbn_m').textContent='No se pudo cargar el catálogo. Revisa tu internet y vuelve a entrar a esta pestaña.'})}
+function sbnPintar(){if(!SBN)return;var C=catArmar(),q=sTil($('sbn_q').value.trim()),g=$('sbn_g').value,so=$('sbn_s').checked,qd=q.replace(/\s+/g,''),out=[],tot=0;
+  SBN.forEach(function(n,k){if(g&&k.slice(0,2)!==g)return;var cnt=C&&C.rc.get(k)?C.rc.get(k).length:0;if(so&&!cnt)return;
+    if(q){if(/^\d+$/.test(qd)){if(k.indexOf(qd)!==0)return}else if(sTil(n).indexOf(q)<0)return}
+    tot++;if(out.length<400)out.push([k,n,cnt])});
+  var h='<tr><th>N°</th><th>CÓDIGO</th><th>DENOMINACIÓN</th><th>GRUPO</th><th>CLASE</th><th>UNIDAD</th><th>EN EL SIGA</th></tr>';
+  out.forEach(function(x,i){h+='<tr'+(x[2]?'':' class="no"')+'><td>'+(i+1)+'</td><td class="c">'+x[0]+'</td><td>'+esc(x[1])+'</td><td>'+esc(x[0].slice(0,2)+': '+(SBNG[x[0].slice(0,2)]||''))+'</td><td>'+esc(x[0].slice(2,4)+': '+(SBNC[x[0].slice(0,4)]||''))+'</td><td>Unidad</td><td class="n">'+(x[2]?x[2]+' bien'+(x[2]>1?'es':''):'<span style="color:#8a94a3;font-weight:400">-</span>')+'</td></tr>'});
+  $('sbn_t').innerHTML=h;$('sbn_m').textContent=tot.toLocaleString('es-PE')+' de '+SBN.size.toLocaleString('es-PE')+' ítems del catálogo'+(tot>400?' · se muestran los primeros 400, escribe más para filtrar':'')}
 /* ---------- v26: revisión de códigos y sugerencias de palabras (según la raíz del código) ---------- */
 var CAT=null,CATN=-1;
 function sTil(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()}
@@ -757,7 +789,8 @@ function ponCod(campo,viejo,nuevo){var e=$(campo);
   e.dispatchEvent(new Event('input'))}
 function raizDe(v){var d=String(v||'').replace(/\s+/g,'');return /^\d{8}/.test(d)?d.slice(0,8):''}
 /* v27: con los 8 primeros dígitos ya se sabe qué bien es */
-function infoRaiz(v){var C=catArmar(),k=raizDe(v);if(!C||!k)return'';
+function infoRaiz(v){return infoRaiz0(v)+sbnLinea(raizDe(v))}
+function infoRaiz0(v){var C=catArmar(),k=raizDe(v);if(!C||!k)return'';
   var rd=descRaiz(k),arr=C.rc.get(k);
   if(!arr){var rs=[],D='0123456789',i,j,x;for(i=0;i<8;i++)for(j=0;j<10;j++){x=k.slice(0,i)+D[j]+k.slice(i+1);if(x!==k&&C.rc.has(x)&&rs.indexOf(x)<0)rs.push(x)}
     return '<div class="w">⚠ La raíz <b>'+esc(k)+'</b> no existe en la data del SIGA.'+(rs.length?'<br>¿Quisiste decir? '+rs.slice(0,4).map(function(z){var a=descRaiz(z);return '<b>'+z+'</b> <span style="color:var(--muted)">('+esc(a[0]||'')+')</span>'}).join(' · '):'')+'</div>'}
