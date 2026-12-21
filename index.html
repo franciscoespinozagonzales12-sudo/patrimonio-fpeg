@@ -375,7 +375,7 @@ html,body{max-width:100%;overflow-x:hidden}
     <div class="wrap" style="margin:0;border:0;border-radius:0"><table class="oc sobt" id="s_tab"></table></div>
    </div>
   </div>
-  <p style="font-size:11.5px;color:var(--muted);margin:14px 2px 0">Fuente: SIGA 13/12/2026 (13,778 bienes) · Preinventario 2025 · Bajas SIGA 2018–2026 · DICAPI 04/12/2026 · Tasitas 03/12/2026</p>
+  <p style="font-size:11.5px;color:var(--muted);margin:14px 2px 0">Fuente: SIGA 21/12/2026 (14,073 bienes) · Preinventario 2025 · Bajas SIGA 2018–2026 · DICAPI 04/12/2026 · Tasitas 03/12/2026</p>
  </section>
 </main>
 <footer>Control Patrimonial · UFA-FPEG · 2026 v3</footer>
@@ -426,10 +426,10 @@ function ficha(b){
       '<div><small>Ingreso</small><b class="mono" style="font-size:12.5px">'+(esc(v(b[24]))||'—')+'</b></div>'+
     '</div></div>';
   if(ob.length)h+='<div class="opsw"><div class="ops2"><h4>⚠ ¡Ops! Este bien tiene observaciones</h4><ol>'+ob.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div></div>';
-  h+='<div class="card sec ct ctw"><h3><i></i>Valores · SIGA al 09/12/2026</h3><div class="ctgrid one"><div class="ctl">'+
+  h+='<div class="card sec ct ctw"><h3><i></i>Valores · SIGA al 21/12/2026</h3><div class="ctgrid one"><div class="ctl">'+
      '<div class="acct"><b>'+(esc(v(b[31]))||'—')+'</b>'+esc(v(b[32]))+'</div>'+
      '<div class="kpis"><div><small>Valor inicial</small><b>'+S(b[33])+'</b></div><div class="net"><small>Valor neto</small><b>'+S(b[35])+'</b></div></div>'+
-     '<div class="nodep">La depreciación no se muestra: el cierre contable de setiembre a noviembre 2026 está en revisión.</div>'+
+     '<div class="nodep">Valores con el cierre contable a noviembre 2026.</div>'+
      '</div></div></div>';
   h+='<div class="mas"><div class="col">';
   h+='<div class="card sec car"><h3><i></i>Características del bien</h3>'+dl2([['Marca',b[10]],['Modelo',b[11]],['Serie',b[12],'mono cp'],['Color',b[36]],['Medidas',b[37]],['Características',b[13]],['Cód. barras SIGA',b[9],'mono cp'],['Observaciones SIGA',b[14]],['Ítem del catálogo',b[30]]])+'</div><!--INV-->';
